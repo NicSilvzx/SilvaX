@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -23,20 +24,26 @@ class MainActivity : Activity() {
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(32, 48, 32, 32)
+            setBackgroundColor(Color.BLACK)
         }
 
         layout.addView(TextView(this).apply {
             text = "Silvax"
             textSize = 24f
+            setTextColor(Color.WHITE)
         })
 
         layout.addView(TextView(this).apply {
             text = "Conceda a permissão de sobreposição para iniciar o painel."
             textSize = 16f
+            setTextColor(Color.WHITE)
         })
 
         layout.addView(Button(this).apply {
             text = "Ativar painel flutuante"
+            textSize = 16f
+            setTextColor(Color.WHITE)
+            setBackgroundColor(Color.BLACK)
             setOnClickListener { requestPermissionsAndStart() }
         })
 

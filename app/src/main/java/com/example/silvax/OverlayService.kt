@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Build
@@ -88,7 +89,7 @@ class OverlayService : Service() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(18, 14, 18, 16)
-            setBackgroundColor(Color.rgb(35, 35, 43))
+            setBackgroundColor(Color.BLACK)
         }
 
         val header = LinearLayout(this).apply {
@@ -125,6 +126,14 @@ class OverlayService : Service() {
         header.addView(minimize)
         header.addView(close)
         root.addView(header)
+
+        root.addView(View(this).apply {
+            setBackgroundColor(Color.RED)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                dp(2)
+            )
+        })
 
         root.addView(makeCheckBox("Ativar ESP"))
         root.addView(makeCheckBox("Ativar Aim"))
@@ -179,7 +188,13 @@ class OverlayService : Service() {
             text = label
             textSize = 16f
             setTextColor(Color.WHITE)
-            buttonTintList = android.content.res.ColorStateList.valueOf(Color.WHITE)
+            buttonTintList = ColorStateList(
+                arrayOf(
+                    intArrayOf(-android.R.attr.state_checked),
+                    intArrayOf(android.R.attr.state_checked)
+                ),
+                intArrayOf(Color.WHITE, Color.RED)
+            )
             setOnCheckedChangeListener { _, checked ->
                 Toast.makeText(
                     this@OverlayService,
